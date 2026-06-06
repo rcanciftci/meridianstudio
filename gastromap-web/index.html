@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GastroMap & BTSO Kampanya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #F6F5F1;
+      --black: #0D0D0D;
+      --muted: #6B6B6B;
+      --border: #E5E3DE;
+      --orange: #FF5C35;
+      --orange-light: #FFF0EC;
+      --teal: #00BFA6;
+      --teal-light: #E6FAF7;
+      --purple: #7B5EA7;
+      --purple-light: #F2EDFA;
+      --yellow: #FFD166;
+      --yellow-light: #FFFBEE;
+      --green: #2D9B6F;
+      --green-light: #E8F7F1;
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--orange); }
+
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-links .nav-cta {
+      background: var(--black);
+      color: var(--white);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links .nav-cta:hover { background: var(--orange); color: var(--white); }
+
+    /* HERO */
+    .hero {
+      padding-top: 64px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-left: 48px;
+      padding-right: 48px;
+      gap: 48px;
+      background: var(--white);
+    }
+
+    .hero-left {}
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange-light);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(44px, 6vw, 76px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      margin-bottom: 24px;
+    }
+
+    .hero-title .accent { color: var(--orange); }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 40px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--orange); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--black);
+      border: 1.5px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--black); }
+
+    /* HERO RIGHT - visual cards */
+    .hero-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+
+    .hero-card {
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-card.orange { background: var(--orange); color: var(--white); grid-column: span 2; }
+    .hero-card.teal { background: var(--teal-light); }
+    .hero-card.yellow { background: var(--yellow-light); }
+
+    .hcard-icon { font-size: 28px; }
+    .hcard-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .hcard-desc { font-size: 13px; opacity: 0.75; line-height: 1.5; }
+    .hcard-stat {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      margin-top: auto;
+    }
+
+    /* SCROLL TAG */
+    .scroll-tag {
+      display: flex;
+      justify-content: center;
+      padding: 32px 0 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .scroll-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .scroll-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    /* ─── SECTIONS ────────────────────────── */
+    section { padding: 96px 48px; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .section-label .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 48px;
+    }
+
+    /* ─── GASTROMAP FEATURED CARD ─────────── */
+    .gastromap-featured {
+      background: var(--black);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 360px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gastromap-featured:hover { transform: scale(1.01); }
+
+    .gm-left {
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gm-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,92,53,0.2);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      width: fit-content;
+    }
+
+    .gm-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(40px, 5vw, 64px);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .gm-title span { color: var(--orange); }
+
+    .gm-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      max-width: 380px;
+    }
+
+    .gm-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: var(--white);
+      padding: 14px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      width: fit-content;
+      transition: gap 0.2s;
+    }
+
+    .gastromap-featured:hover .gm-link { gap: 14px; }
+
+    .gm-right {
+      background: linear-gradient(135deg, #FF5C35 0%, #FF8C42 50%, #FFD166 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gm-right::before {
+      content: 'G';
+      position: absolute;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 240px;
+      color: rgba(255,255,255,0.15);
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .gm-pill {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    /* ─── CAMPAIGN SECTION ────────────────── */
+    .campaign-section { background: var(--off-white); border-radius: 24px; }
+
+    .campaign-intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 24px;
+    }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .camp-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px 28px;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 1.5px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .camp-card:hover {
+      border-color: var(--black);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+
+    .camp-card:nth-child(7) {
+      grid-column: span 1;
+    }
+
+    .camp-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .camp-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .camp-card:nth-child(1) .camp-icon { background: #FFF0EC; }
+    .camp-card:nth-child(2) .camp-icon { background: #E6FAF7; }
+    .camp-card:nth-child(3) .camp-icon { background: #F2EDFA; }
+    .camp-card:nth-child(4) .camp-icon { background: #FFFBEE; }
+    .camp-card:nth-child(5) .camp-icon { background: #E8F7F1; }
+    .camp-card:nth-child(6) .camp-icon { background: #FFF0EC; }
+    .camp-card:nth-child(7) .camp-icon { background: #E6E9FF; }
+
+    .camp-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: var(--black);
+    }
+
+    .camp-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .camp-arrow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--black);
+      transition: gap 0.2s;
+    }
+
+    .camp-card:hover .camp-arrow { gap: 10px; }
+
+    /* ─── FOOTER ──────────────────────────── */
+    footer {
+      padding: 40px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--black);
+    }
+
+    .footer-logo span { color: var(--orange); }
+    .footer-right { font-size: 13px; color: var(--muted); }
+
+    /* ══════════════════════════════════════════
+       GASTROMAP DETAIL PAGE
+    ══════════════════════════════════════════ */
+
+    .page { display: none; padding-top: 64px; }
+    .page.active { display: block; }
+
+    /* Back */
+    .back-bar {
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.2s;
+    }
+
+    .back-btn:hover { color: var(--black); }
+
+    /* GM Hero */
+    .gm-hero {
+      background: var(--black);
+      padding: 80px 48px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gm-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,92,53,0.2);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .gm-hero-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(48px, 8vw, 96px);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .gm-hero-title .o { color: var(--orange); }
+
+    .gm-hero-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.55);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .gm-hero-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 0;
+      padding-bottom: 56px;
+    }
+
+    .gm-hero-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .gm-hero-pill:hover {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.45);
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item {
+      padding: 40px 36px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-val {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 40px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .stat-val .unit { font-size: 22px; color: var(--orange); }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Content */
+    .gm-content { max-width: 1100px; padding: 0 48px; }
+
+    .content-section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+    .content-section:last-child { border-bottom: none; }
+
+    .cs-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .cs-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(24px, 3vw, 36px);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .cs-body {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 680px;
+    }
+
+    /* How it works - steps */
+    .steps-flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 40px;
+      background: var(--off-white);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .flow-step {
+      padding: 32px 24px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .flow-step:last-child { border-right: none; }
+
+    .flow-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 16px;
+      opacity: 0.3;
+    }
+
+    .flow-icon { font-size: 24px; margin-bottom: 12px; }
+
+    .flow-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .flow-sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* Features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .feat-card {
+      padding: 32px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+    }
+
+    .feat-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .feat-card:nth-child(1) .feat-icon { background: var(--orange-light); }
+    .feat-card:nth-child(2) .feat-icon { background: var(--teal-light); }
+    .feat-card:nth-child(3) .feat-icon { background: var(--purple-light); }
+    .feat-card:nth-child(4) .feat-icon { background: var(--yellow-light); }
+
+    .feat-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .feat-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* Market */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .market-card {
+      padding: 32px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .market-card.orange-bg { background: var(--orange); color: var(--white); }
+    .market-card.black-bg { background: var(--black); color: var(--white); }
+    .market-card.teal-bg { background: var(--teal-light); }
+    .market-card.purple-bg { background: var(--purple-light); }
+
+    .mcard-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 48px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .market-card.orange-bg .mcard-num,
+    .market-card.black-bg .mcard-num { color: var(--white); }
+    .market-card.teal-bg .mcard-num { color: var(--teal); }
+    .market-card.purple-bg .mcard-num { color: var(--purple); }
+
+    .mcard-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .mcard-desc { font-size: 13px; opacity: 0.75; line-height: 1.5; }
+
+    /* Awards */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .award-card {
+      padding: 36px 28px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .award-card:nth-child(1) { background: linear-gradient(135deg, #FFD700, #FFA500); }
+    .award-card:nth-child(2) { background: linear-gradient(135deg, #C0C0C0, #A8A8A8); }
+    .award-card:nth-child(3) { background: linear-gradient(135deg, #CD7F32, #B87333); }
+
+    .award-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .award-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.5;
+    }
+
+    /* Revenue */
+    .revenue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .rev-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .rev-item:last-child { border-bottom: none; }
+    .rev-item:hover { background: var(--off-white); }
+
+    .rev-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      background: var(--orange-light);
+    }
+
+    .rev-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .rev-desc { font-size: 13px; color: var(--muted); }
+
+    /* CTA bottom */
+    .gm-cta {
+      background: linear-gradient(135deg, var(--orange) 0%, #FF8C42 100%);
+      padding: 80px 48px;
+      text-align: center;
+    }
+
+    .gm-cta-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(36px, 5vw, 60px);
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .gm-cta-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 36px;
+    }
+
+    .gm-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      color: var(--black);
+      padding: 16px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s;
+    }
+
+    .gm-cta-btn:hover { transform: scale(1.03); }
+
+    /* Map Module */
+    .map-module {
+      margin-top: 40px;
+    }
+
+    .map-module-header {
+      margin-bottom: 24px;
+    }
+
+    .map-module-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-top: 10px;
+      color: var(--black);
+    }
+
+    .map-layers {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .map-layer-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1.6fr 1.8fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .map-layer-row:last-child { border-bottom: none; }
+
+    .map-layer-head {
+      background: var(--black);
+      padding: 14px 24px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .map-layer-head span {
+      display: flex;
+      align-items: center;
+    }
+
+    .map-layer-head span:not(:first-child) {
+      border-left: 1px solid rgba(255,255,255,0.1);
+      padding-left: 20px;
+    }
+
+    .map-layer-row:not(.map-layer-head) > div {
+      padding: 20px 24px;
+      font-size: 14px;
+      line-height: 1.6;
+      border-right: 1px solid var(--border);
+    }
+
+    .map-layer-row:not(.map-layer-head) > div:last-child {
+      border-right: none;
+    }
+
+    .map-layer-row:not(.map-layer-head):hover {
+      background: var(--off-white);
+    }
+
+    .layer-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--black);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .layer-name span {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--orange);
+      letter-spacing: 0;
+    }
+
+    .layer-content {
+      color: var(--muted);
+    }
+
+    .layer-purpose {
+      color: var(--muted);
+    }
+
+    .musiad-cite {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      padding-left: 4px;
+    }
+
+    .comp-gastro {
+      color: var(--black);
+      font-weight: 500;
+      background: var(--orange-light);
+    }
+
+    /* Ecosystem */
+    .ecosystem {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .eco-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 36px 56px;
+      background: var(--black);
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .eco-center-star {
+      font-size: 28px;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .eco-center-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .eco-center-name span { color: var(--orange); }
+
+    .eco-center-tag {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.04em;
+    }
+
+    .eco-lines {
+      width: 100%;
+      max-width: 700px;
+      height: 80px;
+    }
+
+    .eco-lines svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .eco-products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    .eco-product {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .eco-product:hover {
+      border-color: var(--orange);
+      transform: translateY(-3px);
+    }
+
+    .eco-product-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .eco-product-name span { color: var(--orange); }
+
+    .eco-product-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Eco Detail */
+    .eco-detail {}
+
+    .eco-detail-header {
+      margin-bottom: 36px;
+    }
+
+    .eco-detail-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .eco-detail-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+      color: var(--black);
+    }
+
+    .eco-detail-title span { color: var(--orange); }
+
+    .eco-detail-sub {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .eco-detail-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .eco-feat {
+      background: var(--white);
+      padding: 28px 32px;
+      transition: background 0.2s;
+    }
+
+    .eco-feat:hover { background: var(--off-white); }
+
+    .eco-feat:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+
+    .eco-feat-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: var(--black);
+    }
+
+    .eco-feat-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* TAM Diagram */
+    .tam-diagram {
+      margin-top: 40px;
+      padding: 40px;
+      background: var(--off-white);
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .tam-label-outer {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding: 6px 14px;
+      border: 1.5px dashed var(--border);
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .tam-label-right {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 12px;
+    }
+
+    .tam-flow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .tam-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tam-col-mid {
+      gap: 6px;
+      padding: 16px;
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    .tam-box {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+      color: var(--black);
+      white-space: nowrap;
+    }
+
+    .tam-box-dashed {
+      border-style: dashed;
+      background: var(--off-white);
+    }
+
+    .tam-box-active {
+      border-color: var(--orange);
+      background: var(--orange-light);
+    }
+
+    .tam-model-label {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      padding: 2px 4px;
+    }
+
+    .tam-arrow {
+      font-size: 20px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .tam-cite {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-style: italic;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* ══ Campaign sub-pages ══ */
+    .camp-hero {
+      padding: 64px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .camp-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .camp-hero-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(36px, 6vw, 64px);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .camp-hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .camp-content { padding: 64px 48px; max-width: 900px; }
+
+    .camp-block { margin-bottom: 48px; }
+    .camp-block h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+    .camp-block p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 10px; }
+    .camp-block ul { list-style: none; display: flex; flex-direction: column; gap: 0; border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .camp-block ul li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--black);
+      border-bottom: 1px solid var(--border);
+    }
+    .camp-block ul li:last-child { border-bottom: none; }
+    .camp-block ul li::before { content: '→'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    .ornek-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .ornek-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+
+    .ornek-img-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .ornek-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .camp-video-wrap video {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      background: var(--black);
+      max-height: 520px;
+    }
+
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    .konsept-tag {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+
+    .konsept-lead {
+      font-size: 16px !important;
+      font-weight: 600;
+      color: var(--black) !important;
+      line-height: 1.5;
+      margin-bottom: 28px !important;
+    }
+
+    .konsept-sahne {
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .sahne-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .sahne-item:last-child { border-bottom: none; }
+    .sahne-item:hover { background: var(--off-white); }
+
+    .sahne-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--orange);
+      min-width: 24px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .sahne-item p {
+      font-size: 14px;
+      color: var(--black);
+      line-height: 1.65;
+      margin: 0 !important;
+    }
+
+    .sahne-final { background: var(--black); }
+    .sahne-final:hover { background: #1a1a1a; }
+    .sahne-final .sahne-num { color: var(--orange); font-size: 16px; }
+    .sahne-final p { color: rgba(255,255,255,0.85) !important; font-weight: 500; }
+
+    .eserler-grid {
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .eser-item {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .eser-item:last-child { border-bottom: none; }
+    .eser-item:hover { background: var(--off-white); }
+
+    .eser-kurum {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--orange);
+      padding: 16px 20px;
+      min-width: 180px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .eser-ad {
+      font-size: 14px;
+      color: var(--black);
+      padding: 16px 20px;
+      line-height: 1.5;
+    }
+
+    .and-metni {
+      background: var(--black);
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-top: 12px;
+    }
+
+    .and-metni p {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--white);
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+    .akademik-block {
+      background: var(--off-white);
+      border-radius: 14px;
+      padding: 28px 32px;
+      border-left: 3px solid var(--orange);
+    }
+
+    .akademik-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    .akademik-body {
+      font-size: 14px;
+      color: var(--black);
+      line-height: 1.8;
+      margin-bottom: 12px !important;
+    }
+
+    .akademik-cite {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* ─── RESPONSIVE ──────────────────────── */
+    @media (max-width: 900px) {
+
+      /* ── NAV ── */
+      nav { padding: 0 20px; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 12px; }
+
+      /* ── HOME ── */
+      section { padding: 48px 20px; }
+      section#kampanya { margin: 0 12px 24px; padding: 40px 20px; }
+      .section-title { font-size: 28px; margin-bottom: 32px; }
+      .gastromap-featured { grid-template-columns: 1fr; }
+      .gm-left { padding: 36px 24px; }
+      .gm-title { font-size: 32px; letter-spacing: -0.02em; }
+      .campaign-grid { grid-template-columns: 1fr; gap: 12px; }
+      .camp-card { padding: 28px 22px; }
+      .campaign-intro { flex-direction: column; gap: 12px; }
+      footer { padding: 28px 20px; flex-direction: column; gap: 10px; text-align: center; }
+
+      /* ── GASTROMAP DETAIL HERO ── */
+      .gm-hero { padding: 48px 20px 0; }
+      .gm-hero-title { font-size: 44px; overflow: hidden; }
+      .gm-hero-sub { font-size: 15px; }
+      .gm-hero-pills { gap: 8px; padding-bottom: 36px; }
+      .gm-hero-pill { font-size: 12px; padding: 7px 14px; }
+      .back-bar { padding: 16px 20px; }
+      .gm-content { padding: 0 20px; }
+      .gm-cta { padding: 56px 20px; }
+      .gm-cta-title { font-size: 32px; }
+
+      /* ── CONTENT SECTIONS ── */
+      .content-section { padding: 48px 0; }
+      .cs-title { font-size: 24px; }
+      .cs-body { font-size: 14px; }
+
+      /* ── TABLOLAR — yatay kaydırma ── */
+      .map-layers {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .map-layer-row {
+        display: flex;
+        min-width: 600px;
+      }
+      .map-layer-row > * {
+        flex: 1;
+        min-width: 0;
+      }
+      .map-layer-head { min-width: 600px; }
+
+      /* ── STEPS FLOW ── */
+      .steps-flow { grid-template-columns: 1fr 1fr; }
+
+      /* ── FEATURES & MARKET GRID ── */
+      .features-grid { grid-template-columns: 1fr; }
+      .market-grid { grid-template-columns: 1fr; }
+
+      /* ── AWARDS ── */
+      .awards-grid { grid-template-columns: 1fr; }
+
+      /* ── EKOSİSTEM ── */
+      .eco-products { grid-template-columns: 1fr; }
+      .eco-center { padding: 28px 32px; }
+      .eco-center-name { font-size: 28px; }
+      .eco-lines { height: 60px; }
+      .tam-flow { gap: 8px; }
+      .tam-box { font-size: 12px; padding: 10px 12px; }
+
+      /* ── ECO DETAIL ── */
+      .eco-detail-features { grid-template-columns: 1fr; }
+      .eco-feat:last-child:nth-child(odd) { grid-column: span 1; }
+
+      /* ── CAMP PAGES ── */
+      .camp-hero { padding: 48px 20px; }
+      .camp-hero-title { font-size: 32px; }
+      .camp-content { padding: 40px 20px; }
+      .camp-block h3 { font-size: 18px; }
+      .akademik-block { padding: 22px 20px; }
+
+      /* ── VIDEO ── */
+      .video-wrap { border-radius: 10px; }
+
+    }
+
+    @media (max-width: 480px) {
+
+      /* Daha küçük ekranlar */
+      .gm-hero-title { font-size: 40px; }
+      .section-title { font-size: 24px; }
+      .cs-title { font-size: 20px; }
+      .camp-hero-title { font-size: 28px; }
+      .eco-center-name { font-size: 24px; }
+      .steps-flow { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; }
+      .gm-hero-pills { flex-wrap: wrap; }
+
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-links">
+    <a onclick="showHome(); setTimeout(()=>document.getElementById('gastromap').scrollIntoView({behavior:'smooth'}),100)" style="cursor:pointer">Platform</a>
+    <a onclick="showHome(); setTimeout(()=>document.getElementById('kampanya').scrollIntoView({behavior:'smooth'}),100)" style="cursor:pointer">Kampanya</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div id="home" class="page active">
+
+  <!-- GASTROMAP SECTION -->
+  <section id="gastromap">
+    <div class="section-label"><span class="dot" style="background:var(--orange)"></span> 01 - GastroMap Vizyon Projesi</div>
+    <h2 class="section-title">Türkiye'nin ilk<br />gastronomi veri platformu.</h2>
+
+    <div class="gastromap-featured" onclick="showPage('gastromap-detail')">
+      <div class="gm-left">
+        <div class="gm-tag">Startup · Platform · Teknoloji</div>
+        <div>
+          <div class="gm-title">Gastro<span>Map</span></div>
+        </div>
+        <div style="height: 32px;"></div>
+        <div class="gm-link">
+          Startup Sunumunu Gör
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KAMPANYA SECTION -->
+  <section id="kampanya" style="background: var(--off-white); border-radius: 24px; margin: 0 48px 48px; padding: 64px;">
+    <div class="section-label"><span class="dot" style="background:var(--green)"></span> 02 - Kampanya İçerikleri</div>
+    <div class="campaign-intro">
+      <h2 class="section-title" style="margin-bottom:0">Bursa'nın<br />üretim hikayeleri.</h2>
+      <p style="font-size:14px;color:var(--muted);max-width:280px;line-height:1.7">Yedi farklı proje konsepti. Her biri Bursa'nın gücünü farklı bir açıdan anlatıyor.</p>
+    </div>
+
+    <div class="campaign-grid">
+
+      <div class="camp-card" onclick="showPage('proje-1')">
+        <div class="camp-num">Proje 01</div>
+        <div class="camp-icon">🎵</div>
+        <div class="camp-title">Üretim Senfonisi</div>
+        <p class="camp-desc">Bursa'nın fabrika, makine ve kepenk seslerini müziğe dönüştüren işitsel-görsel kampanya.</p>
+        <div class="camp-arrow">Keşfet <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div class="camp-card" onclick="showPage('proje-2')">
+        <div class="camp-num">Proje 02</div>
+        <div class="camp-icon">🧩</div>
+        <div class="camp-title">57 Bin Üye Dijital Duvarı</div>
+        <p class="camp-desc">Üyelerden oluşan dev dijital mozaik - yakından yüzler, uzaktan Bursa silueti görünür.</p>
+        <div class="camp-arrow">Keşfet <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div class="camp-card" onclick="showPage('proje-3')">
+        <div class="camp-num">Proje 03</div>
+        <div class="camp-icon">🏛️</div>
+        <div class="camp-title">Üretim Sergisi</div>
+        <p class="camp-desc">Yapay zekâ ile bir fabrika sanat galerisine dönüşüyor. Her eser bir kurumsal projeyi temsil eder.</p>
+        <div class="camp-arrow">Keşfet <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div class="camp-card" onclick="showPage('proje-4')">
+        <div class="camp-num">Proje 04</div>
+        <div class="camp-icon">✍️</div>
+        <div class="camp-title">Bursa 2030 Sözleşmesi</div>
+        <p class="camp-desc">İş insanlarının Bursa'nın geleceğine dijital imza attığı manifesto - her imza haritada bir ışık.</p>
+        <div class="camp-arrow">Keşfet <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div class="camp-card" onclick="showPage('proje-5')">
+        <div class="camp-num">Proje 05</div>
+        <div class="camp-icon">💪</div>
+        <div class="camp-title">Çalışan, Çalışkan Bursa</div>
+        <p class="camp-desc">Sabah ezanıyla başlayan, gerçek insanların gerçek hikayelerini anlatan duygusal ana kampanya filmi.</p>
+        <div class="camp-arrow">Keşfet <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div class="camp-card" onclick="showPage('proje-6')">
+        <div class="camp-num">Proje 06</div>
+        <div class="camp-icon">❤️</div>
+        <div class="camp-title">Kalbi Ülkesi İçin Atanlar</div>
+        <p class="camp-desc">On profil, on farklı hikaye. "Siz neden çalışıyorsunuz?" sorusuna tek ortak cevap: "Biz Bursa'yız."</p>
+        <div class="camp-arrow">Keşfet <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div class="camp-card" onclick="showPage('proje-7')">
+        <div class="camp-num">Proje 07</div>
+        <div class="camp-icon">🌳</div>
+        <div class="camp-title">Koddan Önce Kökler Vardı</div>
+        <p class="camp-desc">İpek Yolu'ndan dijital dönüşüme: BTSO'nun köklü geçmişini ve teknolojiyi birleştiren manifesto film.</p>
+        <div class="camp-arrow">Keşfet <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-logo">Meridian Studio</span>
+    <span class="footer-right">2026</span>
+  </footer>
+
+</div>
+
+<!-- ═══════════════ GASTROMAP DETAIL ═══════════════ -->
+<div id="gastromap-detail" class="page">
+
+  <div class="back-bar">
+    <button class="back-btn" onclick="showHome()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ana Sayfaya Dön
+    </button>
+  </div>
+
+  <!-- HERO -->
+  <div class="gm-hero">
+    <div class="gm-hero-tag">Startup · Gastronomi Platformu · 2025</div>
+    <h1 class="gm-hero-title">Gastro<span class="o">Map</span></h1>
+    <p class="gm-hero-sub">Lezzetin izini süren, şehri besleyen, Türkiye'nin gastronomi dijital altyapısını kuran platform.</p>
+    <div class="gm-hero-pills">
+      <a class="gm-hero-pill" onclick="document.getElementById('sec-nedir').scrollIntoView({behavior:'smooth'})">GastroMap Nedir?</a>
+      <a class="gm-hero-pill" onclick="document.getElementById('sec-akis').scrollIntoView({behavior:'smooth'})">Kullanıcı Akışı</a>
+      <a class="gm-hero-pill" onclick="document.getElementById('sec-karsilastirma').scrollIntoView({behavior:'smooth'})">Diğer Uygulamalar</a>
+      <a class="gm-hero-pill" onclick="document.getElementById('sec-sorun').scrollIntoView({behavior:'smooth'})">Sektör Sorunları</a>
+      <a class="gm-hero-pill" onclick="document.getElementById('sec-cozumler').scrollIntoView({behavior:'smooth'})">GastroMap Çözümleri</a>
+      <a class="gm-hero-pill" onclick="document.getElementById('sec-ekosistem').scrollIntoView({behavior:'smooth'})">Ekosistem</a>
+      <a class="gm-hero-pill" onclick="document.getElementById('sec-akademik').scrollIntoView({behavior:'smooth'})">Akademik Yaklaşım</a>
+      <a class="gm-hero-pill" onclick="document.getElementById('sec-gelir').scrollIntoView({behavior:'smooth'})">Gelir Katmanları</a>
+    </div>
+  </div>
+
+  <div class="gm-content">
+
+    <!-- NEDIR -->
+    <div class="content-section" id="sec-nedir">
+      <div class="cs-label">Platform</div>
+      <h2 class="cs-title">GastroMap Nedir?</h2>
+      <p class="cs-body">Restoran, kafe, üretici ve sokak lezzetlerini harita üzerinde konumlandıran; filtreler, kişisel rotalar ve anlık kampanyalarla zenginleştirilmiş bir gastronomi ve deneyim platformu.</p>
+
+      <div class="map-module">
+        <div class="map-module-header">
+          <div class="cs-label" style="margin-bottom:0">Harita Katmanları (Map Layers)</div>
+          <h3 class="map-module-title">GastroMap "MAP" Modülü<br />Dijital Harita Altyapısı</h3>
+        </div>
+        <div class="map-layers">
+          <div class="map-layer-row map-layer-head">
+            <span>Katman</span>
+            <span>İçerik</span>
+            <span>Kullanım Amacı</span>
+          </div>
+          <div class="map-layer-row">
+            <div class="layer-name">Base Map<span>Şehir Katmanı</span></div>
+            <div class="layer-content">İl/ilçe, mahalle, semt sınırları</div>
+            <div class="layer-purpose">Bölgesel yoğunluk analizi (örn. Osmangazi merkezinde 124 işletme)</div>
+          </div>
+          <div class="map-layer-row">
+            <div class="layer-name">Venue Layer<span>İşletme Katmanı</span></div>
+            <div class="layer-content">Restoran, kafe, üretici, şef, etkinlik noktaları</div>
+            <div class="layer-purpose">Haritada etkileşimli pin'lerle görünürlük sağlar</div>
+          </div>
+          <div class="map-layer-row">
+            <div class="layer-name">Rating Layer<span>Değer Katmanı</span></div>
+            <div class="layer-content">Kullanıcı puanı, yorum sayısı, sürdürülebilirlik rozeti</div>
+            <div class="layer-purpose">İşletme sıralamasında etki yaratır</div>
+          </div>
+          <div class="map-layer-row">
+            <div class="layer-name">Promo Layer<span>Reklam Katmanı</span></div>
+            <div class="layer-content">Öne çıkarılmış işletmeler, kampanyalar</div>
+            <div class="layer-purpose">Promosyon abonelik gelir modeli</div>
+          </div>
+          <div class="map-layer-row">
+            <div class="layer-name">Tour Layer<span>Deneyim Rotası</span></div>
+            <div class="layer-content">Gastronomi rotaları (örn. "Uludağ'dan Sofraya")</div>
+            <div class="layer-purpose">Şehir içi turizm ve yönlendirme</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KULLANICI AKIŞI -->
+    <div class="content-section" id="sec-akis">
+      <div class="cs-label">Kullanıcı Deneyimi</div>
+      <h2 class="cs-title">Kullanıcı Akışı</h2>
+      <div class="map-module" style="margin-top:24px">
+        <div class="map-layers">
+          <div class="map-layer-row map-layer-head" style="grid-template-columns: 1.2fr 1.6fr 1.8fr">
+            <span>Aşama</span>
+            <span>Kullanıcının Eylemi</span>
+            <span>Harita'da Olan</span>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.8fr">
+            <div class="layer-name">Giriş ve Konum Tespiti</div>
+            <div class="layer-content">Uygulama açıldığında GPS konumu algılar</div>
+            <div class="layer-purpose">Bölgesel yoğunluk analizi (örn. Osmangazi merkezinde 124 işletme)</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.8fr">
+            <div class="layer-name">Filtreleme</div>
+            <div class="layer-content">Mutfak türü, fiyat, konum, rozet, kadın şef, vegan seçenek vb. filtreler</div>
+            <div class="layer-purpose">Haritada etkileşimli pin'lerle görünürlük sağlar</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.8fr">
+            <div class="layer-name">Keşif ve Seçim</div>
+            <div class="layer-content">Harita pin'ine tıklar - mekan profiline geçer</div>
+            <div class="layer-purpose">İşletme sıralamasında etki yaratır</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.8fr">
+            <div class="layer-name">Navigasyon</div>
+            <div class="layer-content">Kullanıcı uygulama içi yolculuk başlatır</div>
+            <div class="layer-purpose">Canlı takip ile anlık trafik bilgisiyle navigasyon başlatılır</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.8fr">
+            <div class="layer-name">Yorum / Puanlama</div>
+            <div class="layer-content">Öne çıkarılmış işletmeler, kampanyalar</div>
+            <div class="layer-purpose">Harita katmanı canlı olarak güncellenir (puan rengi, sıralama)</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.8fr">
+            <div class="layer-name">Harita Analitiği</div>
+            <div class="layer-content">Kullanıcı hareketi kaydedilir</div>
+            <div class="layer-purpose">Popüler bölgeler "ısı haritası" olarak görünür hale gelir</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KARŞILAŞTIRMA -->
+    <div class="content-section" id="sec-karsilastirma">
+      <div class="cs-label">Rekabet Analizi</div>
+      <h2 class="cs-title">GastroMap ve Diğer Uygulamalar</h2>
+      <div class="map-module" style="margin-top:24px">
+        <div class="map-layers" style="border-radius:16px;overflow:hidden">
+          <div class="map-layer-row map-layer-head" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <span>Kullanıcı Aksiyonu</span>
+            <span>Google / TripAdvisor / Zomato</span>
+            <span style="color:var(--orange)">GastroMap</span>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <div class="layer-name">Mekan Arama</div>
+            <div class="layer-content">Kategori seç, liste gör, puana göre sırala. Durağan liste, öneri rastgele.</div>
+            <div class="layer-purpose comp-gastro">Haritayı aç - Yapay zeka seni tanır - Yakınındaki lezzetleri kişisel sırayla gösterir. Canlı filtreleme: fiyat, rozet, mutfak, kadın şef, sürdürülebilirlik.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <div class="layer-name">Navigasyon</div>
+            <div class="layer-content">Harici Google Maps'e yönlendirir. Uygulamadan çıkmak gerekir.</div>
+            <div class="layer-purpose comp-gastro">Uygulama içi navigasyon (yürüme, toplu taşıma, rota paylaşımı). "GastroTour" rotasına entegre.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <div class="layer-name">Değerlendirme</div>
+            <div class="layer-content">1-5 yıldız verilir, yorum statik kalır. Ortalama puan sistemleri manipüle edilebilir.</div>
+            <div class="layer-purpose comp-gastro">Gerçek deneyim puanı: ödeme sonrası otomatik aktifleşir. Sadece gerçekten ziyaret eden puan verebilir.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <div class="layer-name">Bireysel Rehber</div>
+            <div class="layer-content">Favorilere ekleme dışında kişisel rota yok.</div>
+            <div class="layer-purpose comp-gastro">"Benim Rehberim" özelliğiyle kendi lezzet haritanı oluşturursun. AI senin damak zevkine göre rota önerir.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <div class="layer-name">İşletmeyle Etkileşim</div>
+            <div class="layer-content">Telefon numarası ya da web sitesi linki.</div>
+            <div class="layer-purpose comp-gastro">Telefon ve rezervasyon (GastroPOS bağlantılı).</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <div class="layer-name">Sipariş ve Ödeme</div>
+            <div class="layer-content">Sadece bilgi verir; işlem platform dışında.</div>
+            <div class="layer-purpose comp-gastro">QR koddan sipariş - GastroWallet ile ödeme - fiş dijital olarak kaydedilir.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <div class="layer-name">İşletme Promosyonu</div>
+            <div class="layer-content">Sadece harici reklam veya sponsorlu sonuç.</div>
+            <div class="layer-purpose comp-gastro">Anlık konuma göre işletme bildirimi: "Yanındasın, %20 indirim var." Dinamik kampanya sistemi.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <div class="layer-name">Deneyim Sonrası Analiz</div>
+            <div class="layer-content">Sadece kullanıcı yorumu.</div>
+            <div class="layer-purpose comp-gastro">Kullanıcı + işletme analitiği: harita ısı verisi, ziyaret süresi, trendler.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 1.6fr 1.6fr">
+            <div class="layer-name">Topluluk & Hikaye</div>
+            <div class="layer-content">Restoran merkezli yorum.</div>
+            <div class="layer-purpose comp-gastro">Şef profili, üretici hikayesi, kültürel miras katmanı.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEKTÖRDEKİ SORUN -->
+    <div class="content-section" id="sec-sorun">
+      <div class="cs-label">Pazar Analizi</div>
+      <h2 class="cs-title">Sektördeki Sorun ve Eksiklikler</h2>
+      <div class="map-module" style="margin-top:24px">
+        <div class="map-layers">
+          <div class="map-layer-row map-layer-head" style="grid-template-columns: 1fr 2fr">
+            <span>Sektör Sorunu / Eksiklik</span>
+            <span>Açıklama</span>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 2fr">
+            <div class="layer-name">Dijital dönüşüm yetersizliği</div>
+            <div class="layer-purpose">Pandemi sonrası dijitalleşme artmasına rağmen restoranların büyük kısmı hâlâ manuel menü, rezervasyon ve sipariş süreçlerinde. Dijital altyapı eksikliği rekabeti düşürüyor.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 2fr">
+            <div class="layer-name">Veri ve görünürlük eksikliği</div>
+            <div class="layer-purpose">Küçük işletmelerin dijital mecralarda görünürlüğü düşük, tüketici verisi toplanmıyor. Stratejik kararlar sezgisel yürütülüyor.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1fr 2fr">
+            <div class="layer-name">Fiyat rekabeti ve zincirleşme baskısı</div>
+            <div class="layer-purpose">Global zincirler (McDonald's, KFC, Starbucks) dijital altyapı avantajıyla pazar payını artırıyor, yerel işletmeler geri kalıyor.</div>
+          </div>
+        </div>
+        <p class="musiad-cite">MÜSİAD "Yeni Yüzyılda Gastronomi: Yiyecek-İçecek Sektöründe Değişim ve Dönüşüm" Raporu (2025)</p>
+      </div>
+    </div>
+
+    <!-- GASTROMAP ÇÖZÜMLERİ -->
+    <div class="content-section" id="sec-cozumler">
+      <div class="cs-label">Çözüm</div>
+      <h2 class="cs-title">GastroMap Çözümleri</h2>
+      <div class="map-module" style="margin-top:24px">
+        <div class="map-layers">
+          <div class="map-layer-row map-layer-head" style="grid-template-columns: 1.2fr 1.6fr 1.4fr">
+            <span>GastroMap Çözümü</span>
+            <span>Nasıl Uyguluyoruz</span>
+            <span style="color:var(--orange)">Etki</span>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.4fr">
+            <div class="layer-name">Tam dijital altyapı entegrasyonu</div>
+            <div class="layer-content">QR menü, sipariş, ödeme, yorum, kampanya ve raporlama tek platformda.</div>
+            <div class="layer-purpose comp-gastro">İşletme başına %30 operasyonel hız, kullanıcıda %50 etkileşim artışı.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.4fr">
+            <div class="layer-name">Veri temelli harita ve analitik sistem</div>
+            <div class="layer-content">Her kullanıcı hareketi (ziyaret, sipariş, yorum) haritalanır; şehir bazlı trend raporu çıkar.</div>
+            <div class="layer-purpose comp-gastro">İlk kez Türkiye gastronomisinde "anlık talep haritası" oluşur.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.4fr">
+            <div class="layer-name">Fiyat rekabeti ve zincirleşme baskısı</div>
+            <div class="layer-content">Global zincirler (McDonald's, KFC, Starbucks) dijital altyapı avantajıyla pazar payını artırıyor, yerel işletmeler geri kalıyor.</div>
+            <div class="layer-purpose comp-gastro">Üretici gelirinde doğrudan +%20 artış, yerel hikayeler öne çıkar.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.4fr">
+            <div class="layer-name">Sürdürülebilirlik puanı</div>
+            <div class="layer-content">Enerji, israf, tedarik ve yerellik ölçülür; işletmelere rozet verilir.</div>
+            <div class="layer-purpose comp-gastro">Tüketicide güven ve marka sadakati artar; "yeşil işletme" farkı oluşur.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.4fr">
+            <div class="layer-name">Promosyon ve görünürlük motoru</div>
+            <div class="layer-content">İşletmeler kendi promosyonlarını belirleyip haritada öne çıkar.</div>
+            <div class="layer-purpose comp-gastro">Küçük işletmelere düşük maliyetli dijital reklam fırsatı.</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.6fr 1.4fr">
+            <div class="layer-name">GastroTour modülü</div>
+            <div class="layer-content">Şehir bazlı tematik rotalar: "Osmangazi Lezzet Rotası", "Kadın Üretici Rotası" gibi.</div>
+            <div class="layer-purpose comp-gastro">Turist başına harcama artışı; şehir markası güçlenir.</div>
+          </div>
+        </div>
+        <p class="musiad-cite">MÜSİAD "Yeni Yüzyılda Gastronomi: Yiyecek-İçecek Sektöründe Değişim ve Dönüşüm" Raporu (2025)</p>
+      </div>
+    </div>
+
+    <!-- ÖDÜLLER -->
+    <div class="content-section" id="sec-oduller">
+      <div class="cs-label">Gastronomi Ödülleri</div>
+      <h2 class="cs-title">Michelin ruhuyla, yerel kimlikle.</h2>
+      <p class="cs-body">GastroMap, Türkiye'ye özgü gastronomi sertifikasyon sistemi kurar.</p>
+      <div class="awards-grid">
+        <div class="award-card">
+          <div class="award-name">HÜNKAR</div>
+          <div class="award-sub">En yüksek kategori · Mükemmel deneyim</div>
+        </div>
+        <div class="award-card">
+          <div class="award-name">SULTAN</div>
+          <div class="award-sub">Üstün kalite · Tutarlı mükemmellik</div>
+        </div>
+        <div class="award-card">
+          <div class="award-name">ÇINAR</div>
+          <div class="award-sub">Vaat eden işletme · Yükselen yıldız</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EKOSİSTEM -->
+    <div class="content-section" id="sec-ekosistem">
+      <div class="cs-label">Platform</div>
+      <h2 class="cs-title">GastroMap Ekosistemi</h2>
+      <p class="cs-body" style="margin-bottom:0">One Map. All Flavors.</p>
+
+      <div class="ecosystem">
+        <!-- Merkez -->
+        <div class="eco-center">
+          <div class="eco-center-star">✦</div>
+          <div class="eco-center-name">Gastro<span>Map</span></div>
+          <div class="eco-center-tag">One Map. All Flavors.</div>
+        </div>
+
+        <!-- Bağlantı çizgileri -->
+        <div class="eco-lines">
+          <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <line x1="400" y1="0" x2="133" y2="120" stroke="#E5E3DE" stroke-width="1.5"/>
+            <line x1="400" y1="0" x2="400" y2="120" stroke="#E5E3DE" stroke-width="1.5"/>
+            <line x1="400" y1="0" x2="667" y2="120" stroke="#E5E3DE" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <!-- Alt ürünler -->
+        <div class="eco-products">
+          <div class="eco-product">
+            <div class="eco-product-name">Gastro<span>Wallet</span></div>
+            <div class="eco-product-desc">Online Ödeme Aracı</div>
+          </div>
+          <div class="eco-product">
+            <div class="eco-product-name">Gastro<span>Pos</span></div>
+            <div class="eco-product-desc">İşletme Yönetim Sistemi</div>
+          </div>
+          <div class="eco-product">
+            <div class="eco-product-name">Gastro<span>Drop</span></div>
+            <div class="eco-product-desc">Teslimat Uygulaması</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EKOSİSTEM DETAYLARI -->
+    <div class="content-section">
+
+      <!-- GastroWallet -->
+      <div class="eco-detail">
+        <div class="eco-detail-header">
+          <div class="eco-detail-num">01</div>
+          <h3 class="eco-detail-title">Gastro<span>Wallet</span></h3>
+          <p class="eco-detail-sub">Online Ödeme Aracı</p>
+        </div>
+        <div class="eco-detail-features">
+          <div class="eco-feat">
+            <div class="eco-feat-name">QR Kod ile Masaya Katılma</div>
+            <div class="eco-feat-desc">Kullanıcılar masadaki QR kodu okutarak dijital olarak masaya dahil olur.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Ortak Sipariş Verme</div>
+            <div class="eco-feat-desc">Aynı masadaki herkes kendi telefonundan sipariş verebilir, tüm siparişler tek fiş altında toplanır.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Bireysel veya Toplu Ödeme</div>
+            <div class="eco-feat-desc">Her kullanıcı kendi payını ayrı ayrı ödeyebilir ya da biri tüm hesabı üstlenebilir.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Canlı Hesap Takibi</div>
+            <div class="eco-feat-desc">Masadaki herkes, verilen siparişleri ve güncel hesap toplamını anlık olarak görebilir.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Hızlı ve Temassız Deneyim</div>
+            <div class="eco-feat-desc">GastroWallet, fiziksel menüye, garsona ya da ödeme cihazına ihtiyaç duymadan tüm süreci dijitalleştirir.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GastroPos -->
+      <div class="eco-detail" style="border-top: 1px solid var(--border); margin-top: 56px; padding-top: 56px;">
+        <div class="eco-detail-header">
+          <div class="eco-detail-num">02</div>
+          <h3 class="eco-detail-title">Gastro<span>Pos</span></h3>
+          <p class="eco-detail-sub">İşletme Yönetim Sistemi</p>
+        </div>
+        <div class="eco-detail-features">
+          <div class="eco-feat">
+            <div class="eco-feat-name">Sipariş Yönetimi</div>
+            <div class="eco-feat-desc">Masa, paket ve online siparişler tek panelden kolayca takip edilir ve yönetilir.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Manuel ve Dijital Sipariş Girişi</div>
+            <div class="eco-feat-desc">Garsonlar siparişi manuel girebilir; dijital siparişler (GastroWallet/GastroDrop) otomatik olarak sisteme düşer.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Ödeme Takibi ve Raporlama</div>
+            <div class="eco-feat-desc">Nakit, kart veya dijital cüzdanla yapılan tüm ödemeler kaydedilir; günlük/haftalık raporlar alınabilir.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Rezervasyon ve Yoğunluk Kontrolü</div>
+            <div class="eco-feat-desc">Gelen rezervasyonlar ve mevcut masa doluluğu anlık olarak izlenir.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Çoklu Şube ve Menü Yönetimi</div>
+            <div class="eco-feat-desc">Birden fazla şubeyi tek sistem üzerinden kontrol etme, menü ve fiyatları merkezi olarak güncelleme imkânı sunar.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GastroDrop -->
+      <div class="eco-detail" style="border-top: 1px solid var(--border); margin-top: 56px; padding-top: 56px;">
+        <div class="eco-detail-header">
+          <div class="eco-detail-num">03</div>
+          <h3 class="eco-detail-title">Gastro<span>Drop</span></h3>
+          <p class="eco-detail-sub">Teslimat Uygulaması</p>
+        </div>
+        <div class="eco-detail-features">
+          <div class="eco-feat">
+            <div class="eco-feat-name">Hızlı ve Güvenli Teslimat</div>
+            <div class="eco-feat-desc">Kullanıcılar, uygulama üzerinden restoranlardan sipariş verip konumlarına hızlı şekilde teslim alır.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Canlı Takip Özelliği</div>
+            <div class="eco-feat-desc">Siparişin hazırlandığı, yola çıktığı ve teslim edildiği anlar harita üzerinden anlık olarak takip edilir.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">GastroMap Entegrasyonu</div>
+            <div class="eco-feat-desc">Restoran profillerinden doğrudan sipariş verilebilir; menü, yoğunluk ve teslimat süresi önceden görülebilir.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Kullanıcı Puanı ve Geri Bildirim</div>
+            <div class="eco-feat-desc">Teslimat hızı, kurye davranışı ve sipariş durumu kullanıcılar tarafından puanlanır ve yorumlanır.</div>
+          </div>
+          <div class="eco-feat">
+            <div class="eco-feat-name">Yerel Odaklı Teslimat Ağı</div>
+            <div class="eco-feat-desc">Restoranlarla doğrudan entegre çalışan yerel kuryelerle, maliyet etkin ve sürdürülebilir bir teslimat modeli sunar.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- AKADEMİK YAKLAŞIM -->
+    <div class="content-section" id="sec-akademik">
+      <div class="cs-label">Akademik Çerçeve</div>
+      <h2 class="cs-title">GastroMap ve Akademik Yaklaşım</h2>
+      <p class="cs-body">GastroMap ve Mobil Uygulama Kabul Modeli</p>
+
+      <!-- Akış Diagramı -->
+      <div class="tam-diagram">
+        <div class="tam-label-outer">Kullanımlar ve Doyumlar Yaklaşımı</div>
+        <div class="tam-flow">
+          <!-- Sol: Gereksinimler -->
+          <div class="tam-col">
+            <div class="tam-box tam-box-dashed">Gereksinimler</div>
+          </div>
+          <!-- Ok -->
+          <div class="tam-arrow">→</div>
+          <!-- Orta: 3 kutu -->
+          <div class="tam-col tam-col-mid">
+            <div class="tam-model-label">Teknoloji Kabul ve Kullanım Birleştirilmiş Modeli</div>
+            <div class="tam-box">Algılanan Fayda</div>
+            <div class="tam-box tam-box-active">Performans Beklentisi</div>
+            <div class="tam-model-label" style="margin-top:8px">Planlı Davranış Teorisi</div>
+            <div class="tam-box">Öznel Normlar</div>
+          </div>
+          <!-- Ok -->
+          <div class="tam-arrow">→</div>
+          <!-- Sağ 1: Kullanıma Yönelik Tutum -->
+          <div class="tam-col">
+            <div class="tam-box">Kullanıma Yönelik Tutum</div>
+          </div>
+          <!-- Ok -->
+          <div class="tam-arrow">→</div>
+          <!-- Sağ 2: Davranışsal Niyet -->
+          <div class="tam-col">
+            <div class="tam-box">Davranışsal Niyet</div>
+          </div>
+        </div>
+        <div class="tam-label-right">Teknoloji Kabul Modeli</div>
+        <p class="tam-cite">Teknoloji Kabul Modeli'ne göre, bir teknolojinin benimsenmesi, kullanıcının algıladığı fayda ve kullanım kolaylığına bağlıdır. Eğer kullanıcı, yeni bir uygulamanın mevcut alışkanlıklarına göre daha faydalı ve kullanımı kolay olduğunu düşünürse, bu uygulamayı benimseme olasılığı artar.</p>
+      </div>
+
+      <!-- Model Tablosu -->
+      <div class="map-module" style="margin-top: 56px;">
+        <div class="map-layers">
+          <div class="map-layer-row map-layer-head" style="grid-template-columns: 1.2fr 1.4fr 1.8fr">
+            <span>Model Bileşeni</span>
+            <span>Teorideki Tanım</span>
+            <span style="color:var(--orange)">GastroMap'e Özgü Yorum</span>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.4fr 1.8fr">
+            <div class="layer-name">Gereksinimler<span>Uses & Gratifications Yaklaşımı</span></div>
+            <div class="layer-content">Kullanıcının doyurmak istediği işlevsel + duygusal ihtiyaçlar</div>
+            <div class="layer-purpose comp-gastro">"Nereye gitsem?" kararsızlığını çözmek · Sağlık/kısıt (vegan, alerjen) filtreleri · Güvenilir hijyen bilgisi · Sosyal olarak onaylanmış lezzet keşfi</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.4fr 1.8fr">
+            <div class="layer-name">Algılanan Fayda<span>Birleşik Teknoloji Kabul Modeli</span></div>
+            <div class="layer-content">Uygulamanın kişiye sunduğu somut/soyut değer</div>
+            <div class="layer-purpose comp-gastro">30 sn içinde kişiselleştirilmiş mekan listesi · Menü, fiyat, kalabalık durumu ve hijyen puanını tek ekranda görme · "Lezzet Rotası" yapay zeka asistanı ile gezi planı</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.4fr 1.8fr">
+            <div class="layer-name">Performans Beklentisi<span>UTAUT</span></div>
+            <div class="layer-content">Uygulamanın görevini ne kadar iyi yerine getireceğine dair önyargı</div>
+            <div class="layer-purpose comp-gastro">Google Haritalar'a kıyasla daha az arama adımı · Denetmen rozeti sayesinde "kötü sürpriz" riskinin düşmesi</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.4fr 1.8fr">
+            <div class="layer-name">Öznel Normlar<span>Planlı Davranış Teorisi</span></div>
+            <div class="layer-content">Yakın çevrenin, uygulamayı kullanma konusundaki onay/baskısı</div>
+            <div class="layer-purpose comp-gastro">Şef ve "gizli gurme" rozetleri sosyal kanıt yaratır · Arkadaş listesi + rehber paylaşımı, "Ben de GastroMap'ten buldum" kültürü geliştirir</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.4fr 1.8fr">
+            <div class="layer-name">Kullanıma Yönelik Tutum<span>TAM</span></div>
+            <div class="layer-content">Uygulamayı kullanmaya dair genel olumlu/olumsuz yargı</div>
+            <div class="layer-purpose comp-gastro">Kolay UI: tek kaydırmayla filtre · Zevkli oyunlaştırma: başarı rozetleri, haftalık meydan okumalar · Güven: şeffaf puanlama ve gerçek-zamanlı kullanıcı fotoğrafları</div>
+          </div>
+          <div class="map-layer-row" style="grid-template-columns: 1.2fr 1.4fr 1.8fr">
+            <div class="layer-name">Davranışsal Niyet</div>
+            <div class="layer-content">Gelecekte düzenli kullanma ve başkalarına önerme eğilimi</div>
+            <div class="layer-purpose comp-gastro">"Haftada 3+ kez dışarı yeme" segmentinde ana referans uygulama olma hedefi · Pozitif deneyim sonrası uygulamayı arkadaşına tavsiye etme (e-WOM) yüksek skor hedefi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GELİR MODELİ -->
+    <div class="content-section" id="sec-gelir">
+      <div class="cs-label">İş Modeli</div>
+      <h2 class="cs-title">Gelir Katmanları</h2>
+      <div class="revenue-list">
+        <div class="rev-item">
+          <div class="rev-icon">📱</div>
+          <div><div class="rev-title">İşletme Aboneliği</div><div class="rev-desc">QR menü, işletme profili, harita varlığı ve analitik dashboard</div></div>
+        </div>
+        <div class="rev-item">
+          <div class="rev-icon">📣</div>
+          <div><div class="rev-title">Promosyon & Reklam</div><div class="rev-desc">Konum bazlı anlık kampanyalar, öne çıkarma ve sponsored içerik</div></div>
+        </div>
+        <div class="rev-item">
+          <div class="rev-icon">💳</div>
+          <div><div class="rev-title">GastroWallet Komisyonu</div><div class="rev-desc">Uygulama içi ödeme işlemleri üzerinden komisyon geliri</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="gm-cta">
+    <div class="gm-cta-title">Lezzetin İzinde Buluşalım.</div>
+    <p class="gm-cta-sub">GastroMap - Gastronomi ve Deneyim Platformu</p>
+  </div>
+
+</div>
+
+<!-- ═══════════════ CAMPAIGN PAGES ═══════════════ -->
+
+<!-- PROJE 1 -->
+<div id="proje-1" class="page">
+  <div class="back-bar"><button class="back-btn" onclick="showHome()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Ana Sayfaya Dön</button></div>
+  <div class="camp-hero">
+    <div class="camp-hero-tag">Kampanya · 01</div>
+    <h1 class="camp-hero-title">Üretim Senfonisi</h1>
+    <p class="camp-hero-sub">Bursa'nın üretim seslerini müziğe dönüştüren işitsel-görsel kampanya.</p>
+  </div>
+  <div class="camp-content">
+    <div class="camp-block">
+      <h3>Konsept</h3>
+      <p>Bursa'nın üretim seslerini (makine, metal, klavye, tarım, kepenk, fabrika) özel bir müzik eserine dönüştüren işitsel-görsel kampanya. Her sektör kendi sesiyle esere katılır. Orkestra şefi, ortak aklın sembolik temsilcisi olarak konumlanır - merkeze alınmaz.</p>
+    </div>
+    <div class="camp-block">
+      <h3>Üretim Bileşenleri</h3>
+      <ul>
+        <li>Saha ses kaydı</li>
+        <li>Besteci prodüksiyon</li>
+        <li>Sektörler arası katılım</li>
+        <li>Dijital ve canlı performans versiyonları</li>
+      </ul>
+    </div>
+    <div class="camp-block akademik-block">
+      <div class="akademik-label">Akademik Perspektif - İletişim ve Reklam</div>
+      <p class="akademik-body">Ses kimliği araştırmaları, sese dayalı marka öğelerinin görsel öğelere kıyasla çok daha yüksek hatırlanma oranı sağladığını ortaya koyuyor. Katılımcı üretim modeli ise kolektif aidiyet duygusunu güçlendiriyor.</p>
+      <div class="akademik-cite">North & Hargreaves (2008), The Social and Applied Psychology of Music; Krishnan et al. (2012), Journal of Marketing Research</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJE 2 -->
+<div id="proje-2" class="page">
+  <div class="back-bar"><button class="back-btn" onclick="showHome()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Ana Sayfaya Dön</button></div>
+  <div class="camp-hero">
+    <div class="camp-hero-tag">Kampanya · 02</div>
+    <h1 class="camp-hero-title">57 Bin Üye Dijital Duvarı</h1>
+    <p class="camp-hero-sub">Üyelerden oluşan dev dijital mozaik - yakından yüzler, uzaktan Bursa silueti.</p>
+  </div>
+  <div class="camp-content">
+    <div class="camp-block">
+      <h3>Konsept</h3>
+      <p>Üyelerden 10-15 saniyelik cep telefonu video mesajları toplanır. Mesajlar dev bir dijital mozaikte birleşir: yakından bakıldığında yüzler ve sesler, uzaktan bakıldığında Bursa silueti veya BTSO logosu görünür.</p>
+    </div>
+    <div class="camp-block">
+      <h3>Yayın Kanalları</h3>
+      <ul><li>Web sitesi ve sosyal medya</li><li>Fiziksel ekran versiyonları</li><li>Gerçek zamanlı katılım sayacı</li></ul>
+    </div>
+    <div class="camp-block">
+      <h3>Örnek Mesajlar</h3>
+      <ul>
+        <li>"Bende varım"</li>
+        <li>"Bursa için durmak yok"</li>
+        <li>"Ben Bursa için üretiyorum."</li>
+        <li>"Ben Türkiye için çalışıyorum."</li>
+        <li>"Bursa'nın geleceğine inanıyorum."</li>
+        <li>"BTSO'nun 2030 vizyonuna imza atıyorum."</li>
+      </ul>
+    </div>
+    <div class="camp-block akademik-block">
+      <div class="akademik-label">Akademik Perspektif - İletişim ve Reklam</div>
+      <p class="akademik-body">Kullanıcı tarafından üretilen içerikler, kurumsal mesajlara kıyasla çok daha fazla güven ve etkileşim yaratıyor. Mozaik format "part of something bigger" psikolojisini aktive ederek kurumsal aidiyeti güçlendiriyor.</p>
+      <div class="akademik-cite">Jenkins (2006), Convergence Culture; Muniz & O'Guinn (2001), Journal of Consumer Research</div>
+    </div>
+    <div class="camp-block">
+      <div class="ornek-label">Örnek Çalışma</div>
+      <div class="ornek-title">Dijital Mozaik Duvar</div>
+      <div class="ornek-img-wrap">
+        <img src="mozaik-duvar.jpg" alt="Dijital Mozaik Duvar Örneği" />
+      </div>
+    </div>
+    <div class="camp-block">
+      <div class="ornek-label">Video</div>
+      <div class="video-wrap">
+        <iframe src="https://player.vimeo.com/video/1199008903" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJE 3 -->
+<div id="proje-3" class="page">
+  <div class="back-bar"><button class="back-btn" onclick="showHome()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Ana Sayfaya Dön</button></div>
+  <div class="camp-hero">
+    <div class="camp-hero-tag">Kampanya · 03</div>
+    <h1 class="camp-hero-title">Üretim Sergisi</h1>
+    <p class="camp-hero-sub">Yapay zekâ ile bir fabrika sanat galerisine dönüşüyor.</p>
+  </div>
+  <div class="camp-content">
+
+    <div class="camp-block">
+      <h3>Mekan</h3>
+      <p>Yapay zekâ ile dev bir fabrika özel bir sergi salonuna dönüşür.</p>
+      <div class="konsept-sahne" style="margin-top:16px">
+        <div class="sahne-item"><span class="sahne-num">01</span><p>Depo</p></div>
+        <div class="sahne-item"><span class="sahne-num">02</span><p>Üretim Bandı</p></div>
+        <div class="sahne-item"><span class="sahne-num">03</span><p>Makine Parkuru</p></div>
+        <div class="sahne-item sahne-final"><span class="sahne-num">04</span><p>Sanayi Alanı</p></div>
+      </div>
+    </div>
+
+    <div class="camp-block">
+      <h3>Deneyim</h3>
+      <ul>
+        <li>Her eser ilk bakışta teknolojik ve sanatsal bir obje gibi görünür.</li>
+        <li>İzleyici yaklaştıkça eserin bir BTSO projesini temsil ettiği anlaşılır.</li>
+      </ul>
+    </div>
+
+    <div class="camp-block">
+      <h3>Eserler</h3>
+      <div class="eserler-grid">
+        <div class="eser-item"><div class="eser-kurum">TEKNOSAB</div><div class="eser-ad">Geleceğin Kapısı</div></div>
+        <div class="eser-item"><div class="eser-kurum">GUHEM</div><div class="eser-ad">Çocukların Gökyüzüne Açılan Hayali</div></div>
+        <div class="eser-item"><div class="eser-kurum">BUTEKOM</div><div class="eser-ad">İnovasyon Laboratuvarı</div></div>
+        <div class="eser-item"><div class="eser-kurum">MESYEB</div><div class="eser-ad">Emeğin Niteliğe Dönüştüğü Alan</div></div>
+        <div class="eser-item"><div class="eser-kurum">Bursa Business School</div><div class="eser-ad">Liderlik ve Vizyon Merkezi</div></div>
+      </div>
+    </div>
+
+    <div class="camp-block">
+      <h3>Dijital Katman</h3>
+      <ul>
+        <li>İzleyici esere yaklaştığında yüzey canlanır.</li>
+        <li>Arkasında işçiler, mühendisler, girişimciler, esnaflar belirir.</li>
+      </ul>
+    </div>
+
+    <div class="camp-block">
+      <h3>Mesaj</h3>
+      <div class="and-metni">
+        <p>"Bu eserlerin gerçek sanatçıları sizlersiniz.<br />Bursa'nın geleceği bir eser ise, sanatçısı bu şehrin çalışan insanlarıdır."</p>
+      </div>
+    </div>
+
+    <div class="camp-block akademik-block">
+      <div class="akademik-label">Akademik Perspektif - İletişim ve Reklam</div>
+      <p class="akademik-body">Yapay zekâ destekli immersive sergiler, izleyiciyi pasif seyirciden sanat ortak-yaratıcısına dönüştürüyor. Sanayi alanlarının kültürel mekâna dönüşümü ise kolektif kimlik ve kurumsal aidiyet duygusunu güçlendiriyor. Üretimle tanımlanan mekanlar, geçmiş-bugün-gelecek ekseninde yeniden yorumlandığında kurumsal bağlılığı besleyen aktif bir kimlik kaynağına dönüşüyor.</p>
+      <div class="akademik-cite">Frontiers in Virtual Reality (2025); ArchDaily — Transforming Industrial Heritage (2024); Bulletin of the Polytechnic Institute of Jassy (2023)</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROJE 4 -->
+<div id="proje-4" class="page">
+  <div class="back-bar"><button class="back-btn" onclick="showHome()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Ana Sayfaya Dön</button></div>
+  <div class="camp-hero">
+    <div class="camp-hero-tag">Kampanya · 04</div>
+    <h1 class="camp-hero-title">Bursa 2030 Sözleşmesi</h1>
+    <p class="camp-hero-sub">İş insanlarının Bursa'nın geleceğine dijital imza attığı manifesto.</p>
+  </div>
+  <div class="camp-content">
+    <div class="camp-block">
+      <h3>Konsept</h3>
+      <p>Özel dijital ekranda iş insanları, sanayiciler, esnaflar, mühendisler, genç girişimciler dijital imza atar. Her imza Bursa haritasında bir ışık olur. Gecenin sonunda tüm şehir aydınlanır.</p>
+    </div>
+    <div class="camp-block">
+      <h3>Manifesto</h3>
+      <p style="font-family:'Syne',sans-serif;font-weight:700;font-size:20px;color:var(--black);line-height:1.5">"Bursa'nın üretim gücüne, ortak akla ve 2030 vizyonuna inanıyorum."</p>
+    </div>
+    <div class="camp-block akademik-block">
+      <div class="akademik-label">Akademik Perspektif - İletişim ve Reklam</div>
+      <p class="akademik-body">Taahhüt ve tutarlılık ilkesi üzerine yapılan araştırmalar (Cialdini, 2001; Morales et al., 2012) kamusal taahhüt eylemlerinin kurumsal aidiyet ve uzun vadeli davranışsal bağlılığı %35-60 oranında artırdığını gösteriyor.</p>
+      <div class="akademik-cite">Cialdini (2001), Influence; Morales et al. (2012), Journal of Consumer Psychology</div>
+    </div>
+    <div class="camp-block">
+      <div class="ornek-label">Video</div>
+      <div class="video-wrap">
+        <iframe src="https://player.vimeo.com/video/1199009411" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJE 5 -->
+<div id="proje-5" class="page">
+  <div class="back-bar"><button class="back-btn" onclick="showHome()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Ana Sayfaya Dön</button></div>
+  <div class="camp-hero">
+    <div class="camp-hero-tag">Kampanya · 05</div>
+    <h1 class="camp-hero-title">Çalışan, Çalışkan Bursa</h1>
+    <p class="camp-hero-sub">Türkiye'nin çalışkan ruhunu anlatan duygusal ana kampanya filmi.</p>
+  </div>
+  <div class="camp-content">
+    <div class="camp-block">
+      <div class="konsept-tag">Ana Kampanya Filmi</div>
+      <h3>Konsept</h3>
+      <p class="konsept-lead">Duygusal, güçlü ve geniş kitleye dokunan ana kampanya filmi.</p>
+      <div class="konsept-sahne">
+        <div class="sahne-item"><span class="sahne-num">01</span><p>Sabah ezanı ile başlar. Bir esnaf besmeleyle kepenk açar.</p></div>
+        <div class="sahne-item"><span class="sahne-num">02</span><p>Aynı anda dev fabrika kapısı açılır. İşçiler vardiyaya girer.</p></div>
+        <div class="sahne-item"><span class="sahne-num">03</span><p>Mühendis bilgisayarını açar. Sanayici üretim hattını gezer.</p></div>
+        <div class="sahne-item"><span class="sahne-num">04</span><p>Genç bir girişimci çizim yapar. Meslek lisesinde bir çırak yeri süpürür.</p></div>
+        <div class="sahne-item"><span class="sahne-num">05</span><p>Berber ve tamircide çıraklar çalışır. Bir anne çocuğunu okula bırakır, sonra işine gider.</p></div>
+        <div class="sahne-item sahne-final"><span class="sahne-num">✦</span><p>Bursa'nın tarihi, sanayisi, emeği ve insanı birlikte anlatılır.</p></div>
+      </div>
+    </div>
+    <div class="camp-block"><h3>Diyaloglar</h3><ul><li>"Kolay olmadı ama vazgeçmedik"</li><li>"Sabrettik, çalıştık, ürettik"</li></ul></div>
+    <div class="camp-block"><h3>Format</h3><ul><li>Uzun format (3-5 dk)</li><li>Sosyal medya kesimleri</li><li>Türkiye'nin ÇalışKAN Gücü: Bursa</li></ul></div>
+    <div class="camp-block akademik-block">
+      <div class="akademik-label">Akademik Perspektif - İletişim ve Reklam</div>
+      <p class="akademik-body">Narrative transportation theory (Green & Brock, 2000) anlatı odaklı içeriklerin izleyiciyi "taşıma" kapasitesinin kuru kurumsal mesajlara kıyasla 3-5 kat daha yüksek duygusal bağ oluşturduğunu kanıtlıyor. "Sıradan kahraman" anlatısı ise kitlesel özdeşleşme için en güçlü çerçevelerden biri.</p>
+      <div class="akademik-cite">Green & Brock (2000), Journal of Personality and Social Psychology</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJE 6 -->
+<div id="proje-6" class="page">
+  <div class="back-bar"><button class="back-btn" onclick="showHome()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Ana Sayfaya Dön</button></div>
+  <div class="camp-hero">
+    <div class="camp-hero-tag">Kampanya · 06</div>
+    <h1 class="camp-hero-title">Kalbi Ülkesi İçin Atanlar</h1>
+    <p class="camp-hero-sub">On profil, on farklı hikaye, tek ortak an: "Biz Bursa'yız."</p>
+  </div>
+  <div class="camp-content">
+
+    <div class="camp-block">
+      <h3>Format</h3>
+      <p>Her profil bir cümleyle ana metni tamamlar: esnaf, işçi, mühendis, kadın girişimci, genç yazılımcı, sanayici, ihracatçı, usta, çırak, teknisyen. "Siz neden çalışıyorsunuz?" sorusuna verilen cevaplar bir araya gelir.</p>
+      <div class="konsept-sahne" style="margin-top:20px">
+        <div class="sahne-item"><span class="sahne-num">"</span><p>Ailem için.</p></div>
+        <div class="sahne-item"><span class="sahne-num">"</span><p>Bursa için.</p></div>
+        <div class="sahne-item sahne-final"><span class="sahne-num">✦</span><p>Bu bayrak daha güçlü dalgalansın diye.</p></div>
+      </div>
+      <p style="margin-top:16px;font-size:14px;color:var(--muted)">Tek metin, herkese ait bir and olur: <strong style="color:var(--black)">Bursa'nın Çalışkan Andı.</strong></p>
+    </div>
+
+    <div class="camp-block">
+      <h3>And Metni</h3>
+      <div class="and-metni">
+        <p>"Biz Bursa'yız. Emeğin, aklın, üretimin ve cesaretin şehriyiz. Sabahın ilk ışığında kepenk açar, gece yarısına kadar üretiriz. Zor zamanda sabreder, iyi zamanda paylaşırız. Çünkü Bursa çalışkandır. Çünkü Bursa Türkiye'nin ÇalışKAN gücüdür."</p>
+      </div>
+    </div>
+
+    <div class="camp-block">
+      <h3>Neden Çalışır?</h3>
+      <p>And formatı sosyal kimlik teorisiyle örtüşüyor. Kolektif taahhüt ifadeleri grup aidiyet duygusunu pekiştiriyor ve kampanyanın ötesinde kalıcı bir kurumsal imge bırakıyor.</p>
+    </div>
+
+    <div class="camp-block akademik-block">
+      <div class="akademik-label">Akademik Perspektif - İletişim ve Reklam</div>
+      <p class="akademik-body">Sosyal kimlik teorisi (Tajfel & Turner, 1979) ve kurumsal iletişim araştırmaları, kolektif "biz" dilinin kurumsal sadakati bireysel hitaba kıyasla anlamlı biçimde güçlendirdiğini gösteriyor.</p>
+      <div class="akademik-cite">Tajfel & Turner (1979), Differentiation Between Social Groups</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROJE 7 -->
+<div id="proje-7" class="page">
+  <div class="back-bar"><button class="back-btn" onclick="showHome()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Ana Sayfaya Dön</button></div>
+  <div class="camp-hero">
+    <div class="camp-hero-tag">Kampanya · 07</div>
+    <h1 class="camp-hero-title">Koddan Önce Kökler Vardı</h1>
+    <p class="camp-hero-sub">BTSO'nun köklü geçmişini ve dijital dönüşümü birleştiren manifesto film.</p>
+  </div>
+  <div class="camp-content">
+    <div class="camp-block"><h3>Konsept</h3><p>BTSO'nun köklü geçmişini, Bursa'nın İpek Yolu ticaret mirasını ve dijital dönüşümü birleştiren manifesto film.</p></div>
+    <div class="camp-block"><h3>Mesaj</h3><p style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--black);line-height:1.5">"Yazılımlar değişir, dijitalleşme gelişir; baki kalan köklerin gücüdür. Kodumuzda tarih var."</p></div>
+    <div class="camp-block"><h3>Tema</h3><ul><li>Köklerden Göklere</li><li>Gelenekten Geleceğe</li><li>İpek Yolu'ndan Dijital Yol'a</li></ul></div>
+    <div class="camp-block akademik-block">
+      <div class="akademik-label">Akademik Perspektif - İletişim ve Reklam</div>
+      <p class="akademik-body">Marka mirası araştırmaları (Urde et al., 2007; Balmer, 2011) köklü geçmişi olan kurumların "heritage branding" stratejisiyle hem güven hem de inovasyon algısını eş zamanlı olarak güçlendirebildiğini ortaya koyuyor. Bu paradoks, izleyicide en güçlü kurumsal bağlılığı yaratan formatlardan biri.</p>
+      <div class="akademik-cite">Urde, Greyser & Balmer (2007), European Journal of Marketing</div>
+    </div>
+    <div class="camp-block">
+      <div class="ornek-label">Video</div>
+      <div class="video-wrap">
+        <iframe src="https://player.vimeo.com/video/1199009746" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id)?.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function showHome() {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('home').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+</script>
+</body>
+</html>
